@@ -303,6 +303,7 @@ h1, h2 {
 .texte-contacts-italic {
     font-style: italic;
     justify-content: space-between;
+    text-align: justify;
 }
 
 /* ================= FOOTER ================= */
