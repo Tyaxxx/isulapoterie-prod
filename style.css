@@ -309,6 +309,7 @@ h1, h2 {
     text-align: center;
     padding: 20px 0;
     color: var(--color-text);
+    justify-content: space-between;
     font-size: 12px;
     background-color: var(--color-bg);
     border-top: 1px solid #222;
