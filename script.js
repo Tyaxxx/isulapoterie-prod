@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!slideshow) return;
     const BASE_PATH = "images/diaporama/";
     const MAX_IMAGES = 50;
-    const SLIDE_DURATION = 6000;
+    const SLIDE_DURATION = 3000;
     const slides = [];
     let currentIndex = 0;
     function loadImage(src) {

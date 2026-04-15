@@ -127,6 +127,10 @@ h1, h2 {
     margin-bottom: 20px;
 }
 
+.accueil-text p:last-child {
+    text-align: right;
+}
+
 .accueil-image {
     width: clamp(300px, 40vw, 1000px);
     aspect-ratio: 4 / 3;
