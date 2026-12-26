@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  Isula Poterie — business card (85 x 55 mm), one side.
+
+  HOW TO EDIT
+  - Text: change the lines marked "EDIT" below (name, email, website, Instagram).
+  - Colours: change the variables in :root. The glaze photo keeps its own colours:
+    no tint, filter or overlay on it.
+  - Preview: open this file in a browser. Dashed line = where the card is cut;
+    the lighter band outside it is the 3 mm bleed (printed, then cut off).
+  - Export: double-click export-business-card.bat in the main folder.
+
+  Layout is drawn at 10 px = 1 mm: the side is 910 x 610 px
+  = 85 x 55 mm card + 3 mm bleed on every side (30 px).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isula Poterie — Carte de visite</title>
+<style>
+@font-face { font-family: "Almendra"; src: url("../../website/assets/fonts/almendra-bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Zalando"; src: url("../../website/assets/fonts/zalando-sans-semiexpanded.ttf") format("truetype"); font-weight: 100 900; }
+
+:root {
+  --dark: #08224a;
+  --light: #ffffff;
+  --teal: #4ab0bf;         /* rule under the name */
+  --bleed: 30px;           /* 3 mm */
+  --band: 148px;           /* navy contact band, inside the cut line */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Zalando, sans-serif; }
+p { margin: 0; }
+
+/* ---------- Card ---------- */
+.side { position: relative; width: 910px; height: 610px; overflow: hidden; background: var(--dark); }
+/* Cropped so that the logo sits on the white glaze, clear of the teal, and the glaze bubbles stay out of frame */
+.glaze {
+  position: absolute; inset: 0 0 calc(var(--bleed) + var(--band));
+  background: url("glaze.png") 0 0 / 155% auto;
+}
+.trim { position: absolute; inset: var(--bleed); }   /* the visible card, 850 x 550 */
+
+.lockup { position: absolute; left: 40px; top: 36px; display: flex; align-items: center; gap: 20px; color: var(--dark); }
+.mark { display: block; height: 142px; fill: currentColor; }
+.wordmark-1 { font-family: Almendra, serif; font-weight: 700; font-size: 86px; line-height: 0.85; }
+.wordmark-2 { margin: 9px 0 0 4px; font-weight: 700; font-size: 24px; letter-spacing: 0.22em; }
+
+.band {
+  position: absolute; left: 40px; right: 40px; bottom: 0; height: var(--band);
+  display: flex; align-items: center; justify-content: space-between; color: var(--light);
+}
+.name { font-weight: 600; font-size: 27px; letter-spacing: 0.08em; }
+.rule { display: block; width: 64px; height: 3px; background: var(--teal); margin-top: 14px; }
+.contact { display: flex; align-items: center; gap: 12px; font-weight: 400; font-size: 24px; line-height: 36px; }
+.contact svg { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+/* ---------- Screen preview ---------- */
+@media screen {
+  body { min-height: 100vh; background: #cfd4db; display: flex; align-items: center; justify-content: center; padding: 48px 16px; }
+  .side { zoom: min(1, calc((100vw - 32px) / 910px)); box-shadow: 0 2px 4px rgba(8,34,74,.18), 0 24px 60px rgba(8,34,74,.35); }
+  .side::after { content: ""; position: absolute; inset: var(--bleed); outline: 2px dashed rgba(207,212,219,.9); box-shadow: 0 0 0 var(--bleed) rgba(207,212,219,.45); pointer-events: none; }
+  /* PNG export (card.html?png): the card, trimmed, at the top left */
+  html.png, html.png body { background: var(--dark); overflow: hidden; }   /* no white at the edges */
+  html.png body { display: block; min-height: 0; padding: 0; }
+  /* Pinned to the viewport so the 850 x 550 card fills the image exactly, edge to edge */
+  html.png .side { zoom: 1; position: fixed; top: calc(-1 * var(--bleed)); left: calc(-1 * var(--bleed)); box-shadow: none; }
+  html.png .side::after { display: none; }
+}
+
+/* ---------- Print / PDF: one page, with bleed ---------- */
+@media print {
+  @page { size: 91mm 61mm; margin: 0; }
+  .side { zoom: 0.3779527559; }  /* 10 px -> 1 mm */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+<script>
+  if (new URLSearchParams(location.search).has("png")) document.documentElement.className = "png";
+</script>
+</head>
+<body>
+<section class="side" aria-label="Carte de visite">
+  <div class="glaze" aria-hidden="true"></div>
+  <div class="trim">
+    <div class="lockup" translate="no">
+      <svg class="mark" viewBox="0 0 820 2000" aria-hidden="true"><path fill-rule="evenodd" d="M711 0H820V1990L10 777L718 293ZM725 418L770 1785L103 777Z"/></svg>
+      <div>
+        <p class="wordmark-1">Isula</p>
+        <p class="wordmark-2">POTERIE</p>
+      </div>
+    </div>
+    <div class="band">
+      <div>
+        <p class="name">KATIA PERSECHINO</p>                 <!-- EDIT: name -->
+        <span class="rule"></span>
+      </div>
+      <div>
+        <p class="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4.5 7.5L12 13.5L19.5 7.5"/></svg>isulapoterie@yahoo.com</p>   <!-- EDIT: email -->
+        <p class="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12H20.5"/></svg>www.isulapoterie.com</p>   <!-- EDIT: website -->
+        <p class="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle fill="currentColor" stroke="none" cx="17" cy="7" r="1"/></svg>@isulapoterie</p>   <!-- EDIT: Instagram -->
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
